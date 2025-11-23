@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spotify Ultra Clone</title>
+  <style>
+    :root{
+      --spotify-green:#1DB954;
+      --bg:#0b0b0b;
+      --card:#0d0d0d;
+      --text:#ffffff;
+      --sub:#b3b3b3;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{      background:linear-gradient(180deg,#000000,#0a1f0a);
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--text);
+    }
+    .player{
+      width:360px;
+      background:var(--card);
+      border-radius:18px;
+      padding:20px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.5);
+    }
+    .cover{
+      width:100%;
+      height:330px;
+      border-radius:12px;
+      overflow:hidden;
+      margin-bottom:20px;
+    }
+    .cover img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .title{
+      font-size:20px;
+      font-weight:700;
+    }
+    .artist{
+      font-size:14px;
+      color:var(--sub);
+      margin-top:4px;
+      margin-bottom:18px;
+    }
+    .progress{
+      width:100%;
+      margin-bottom:8px;
+    }
+    input[type=range]{
+      -webkit-appearance:none;
+      width:100%;
+      height:4px;
+      background:#0F3D1E;
+      border-radius:2px;
+      outline:none;
+    }
+    input[type=range]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      width:14px;
+      height:14px;
+      background:var(--text);
+      border-radius:50%;
+    }
+    .timebox{
+      display:flex;
+      justify-content:space-between;
+      font-size:12px;
+      color:var(--sub);
+      margin-bottom:18px;
+    }.controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:30px;
+}
+.btn{
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  color:white;
+}
+.play-btn:hover{ box-shadow:0 0 26px var(--dark-green); transform:scale(1.05);} .play-btn{
+  background:var(--dark-green);
+  color:white;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 18px var(--dark-green);
+  transition:box-shadow .25s ease, transform .25s ease;
+}
+
+/* --- FULL EFFECT PACKAGE --- */
+
+/* 1. Glow hijau lembut di seluruh card */
+.player{
+  box-shadow:0 0 25px #1DB95455;
+  backdrop-filter:blur(12px);
+  background:rgba(20,20,20,0.55);
+  border:1px solid #1db95422;
+}
+
+/* 2. Border glow hijau bergerak */
+.player{
+  position:relative;
+  overflow:hidden;
+}
+.player::before{
+  content:"";
+  position:absolute;
+  top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:conic-gradient(
+    from 0deg,
+    #1DB95400,
+    #1DB95455,
+    #1DB95400
+  );
+  animation:spinBorder 6s linear infinite;
+}
+@keyframes spinBorder{
+  to{transform:rotate(360deg);} 
+}
+.player::after{
+  content:"";
+  position:absolute;
+  inset:3px;
+  background:rgba(20,20,20,0.75);
+  border-radius:15px;
+  z-index:1;
+}
+.player > *{position:relative;z-index:2;}
+
+/* 3. Background gradient bergerak */
+body{
+  background:linear-gradient(135deg,#000,#0a1f0a,#000,#093109);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* 4. Glassmorphism */
+.player{
+  backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+}
+
+/* 5. Shadow pulsing saat play */
+.playingShadow{
+  animation:playPulse 2s ease-in-out infinite;
+}
+@keyframes playPulse{
+  0%{box-shadow:0 0 20px #1db95455;}
+  50%{box-shadow:0 0 40px #1db954aa;}
+  100%{box-shadow:0 0 20px #1db95455;}
+}
+
+</style>
+</head>
+<body>
+  <div class="player">
+    <div class="cover">
+      <img src="rose_papers.jpg" alt="cover"/>
+    </div><div class="title">ucapan selamat ulang tahun</div>
+<div class="artist">wibu gila</div>
+
+<div class="progress">
+  <input type="range" id="seek" min="0" max="100" value="0" />
+</div>
+<div class="timebox">
+  <span id="currentTime">0:00</span>
+  <span id="totalTime">0:00</span>
+</div>
+
+<div class="controls">
+  <button class="btn" id="prevBtn">
+    <svg width="24" height="24" fill="white"><path d="M6 4v16l10-8zm10 0v16h2V4z"/></svg>
+  </button>
+
+  <button class="play-btn" id="playBtn">
+    <svg id="playIcon" width="26" height="26" fill="black"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+
+  <button class="btn" id="nextBtn">
+    <svg width="24" height="24" fill="white"><path d="M18 20V4l-10 8zm-10 0V4H6v16z"/></svg>
+  </button>
+</div>
+
+<audio id="audio" src="20251123_215158.mp3" preload="metadata"></audio>
+
+  </div><script>
+  const audio=document.getElementById('audio');
+  const playBtn=document.getElementById('playBtn');
+  const playIcon=document.getElementById('playIcon');
+  const seek=document.getElementById('seek');
+  const current=document.getElementById('currentTime');
+  const total=document.getElementById('totalTime');
+
+  function fmt(t){if(isNaN(t))return"0:00";let m=Math.floor(t/60);let s=Math.floor(t%60).toString().padStart(2,'0');return`${m}:${s}`}
+
+  audio.addEventListener('loadedmetadata',()=>{
+    total.textContent=fmt(audio.duration);
+    seek.max=Math.floor(audio.duration);
+  });
+
+  audio.addEventListener('timeupdate',()=>{
+    seek.value=Math.floor(audio.currentTime);
+    current.textContent=fmt(audio.currentTime);
+  });
+
+  playBtn.onclick=()=>{
+    if(audio.paused){audio.play();playIcon.innerHTML='<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';} else {audio.pause();playIcon.innerHTML='<path d="M8 5v14l11-7z"/>';} };
+
+  seek.oninput=()=>audio.currentTime=seek.value;
+
+  document.getElementById('prevBtn').onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-10);
+  document.getElementById('nextBtn').onclick=()=>audio.currentTime=Math.min(audio.duration,audio.currentTime+10);
+</script></body>
+</html>
